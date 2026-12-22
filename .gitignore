@@ -1,0 +1,17 @@
+.gradle/
+build/
+logs/
+toolchain/
+*.log
+.env
+.env.*
+config/
+run/
+*.bin
+*.pem
+*.key
+*.p12
+*.jks
+/_tmp_*
+/combatpersistence-bytecode.txt
+/*.py

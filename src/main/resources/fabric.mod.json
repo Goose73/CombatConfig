@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "combatconfig",
+  "version": "1.0.0+mc26.2-dev",
+  "name": "CombatConfig",
+  "description": "Server-side configurable PvP combat timers and elytra flight restrictions.",
+  "environment": "server",
+  "entrypoints": {"main": ["uk.goose.combatconfig.CombatConfigMod"]},
+  "mixins": ["combatconfig.mixins.json"],
+  "depends": {"fabricloader": ">=0.20.1", "minecraft": "=26.2", "java": ">=25", "fabric-api": "*"},
+  "license": "MIT"
+}

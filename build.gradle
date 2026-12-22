@@ -1,0 +1,30 @@
+plugins { id 'java' }
+group = 'uk.goose.combatconfig'
+version = '1.0.0+mc26.2-dev'
+base { archivesName = 'combatconfig' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+def server = file(findProperty('testServerDir') ?: System.getenv('COMBATCONFIG_TEST_SERVER') ?: new File(System.getProperty('user.home'), 'AppData/Roaming/.minecraft-test/server'))
+def gameJar = file("${server}/versions/26.2/server-26.2.jar")
+if (!gameJar.isFile()) throw new GradleException("Minecraft 26.2 server JAR missing. Set -PtestServerDir to the isolated server directory.")
+dependencies {
+    compileOnly files(gameJar)
+    compileOnly fileTree("${server}/libraries") { include '**/*.jar' }
+    compileOnly fileTree("${server}/.fabric/processedMods") { include 'fabric-*.jar' }
+    testImplementation files(gameJar)
+    testImplementation fileTree("${server}/libraries") { include '**/*.jar' }
+    testImplementation fileTree("${server}/.fabric/processedMods") { include 'fabric-*.jar' }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+    // Minecraft 26.2 uses named runtime classes; no mapping/refmap is necessary.
+    options.compilerArgs += ['-proc:none']
+}
+tasks.register('logicTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'uk.goose.combatconfig.LogicTests'
+}
+// Tests are plain Java assertions executed by logicTest, not JUnit discovery.
+tasks.named('test') { enabled = false }
+check.dependsOn logicTest
