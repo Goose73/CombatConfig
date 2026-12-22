@@ -95,8 +95,10 @@ public final class CombatConfigMod implements ModInitializer {
         if(ticks%c.performance.tickInterval!=0)return;
         for(ServerPlayer p:server.getPlayerList().getPlayers()){
             UUID id=p.getUUID();long left=STATE.remaining(id,now);
+            // Restrictions also apply during the post-combat cooldown.
+            applyExistingRestriction(p);
             if(c.enabled && !isBypass(p) && left>0){
-                notified.add(id);applyExistingRestriction(p);
+                notified.add(id);
                 if(c.notifications.actionBarCountdown&&ticks%c.notifications.intervalTicks<c.performance.tickInterval)
                     notify(p,c.notifications.countdownText.replace("{seconds}",Long.toString((left+999)/1000)));
             }else if(notified.remove(id)&&c.enabled&&c.notifications.exit){notice(p,c.notifications.exitText);}
