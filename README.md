@@ -1,6 +1,6 @@
 # CombatConfig
 
-Server-side Fabric mod for Minecraft 26.2. **Development candidate; real-player gameplay verification is in progress.**
+Server-side Fabric mod for Minecraft 26.2. **Development candidate; single-client integration checks passed. Two-player PvP damage and deployment compatibility remain unverified.**
 
 ## Requirements and installation
 

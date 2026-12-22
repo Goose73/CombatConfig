@@ -9,4 +9,4 @@ Verification of this candidate:
 - Clean offline Gradle build and all five logic-test groups passed on Java 25.
 - Isolated Fabric 26.2 server loaded and reported successful startup with CombatConfig enabled.
 - Console status, version, default duration and disabled reporting/update checks behaved as expected.
-- Real-player combat and flight tests remain separate from these results. Do not treat this candidate as a production-certified release.
+- Single-client live flight, cooldown, bypass, reconnect, restart persistence and negative damage tests passed; see TESTING.md. Two-player PvP attribution and deployment compatibility remain unverified. Do not treat this candidate as a production-certified release.
