@@ -2,11 +2,12 @@
 
 ## 1.0.0+mc26.2-dev (22 December 2026)
 
-- Apply existing-flight cancellation throughout the configured post-combat cooldown, even when the combat timer itself has expired.
-- Document installation, default behaviour, administrative commands, configuration, opt-in reporting and the separated automated/integration test procedure.
+- Flight now gets cancelled during the post-combat cooldown as well, even after the combat timer itself has run out.
+- Wrote up the install steps, default behaviour, admin commands, config, optional reporting, and how the automated and in-game tests are kept separate.
 
-Verification of this candidate:
+What I checked for this build:
 - Clean offline Gradle build and all five logic-test groups passed on Java 25.
-- Isolated Fabric 26.2 server loaded and reported successful startup with CombatConfig enabled.
-- Console status, version, default duration and disabled reporting/update checks behaved as expected.
-- Single-client live flight, cooldown, bypass, reconnect, restart persistence and negative damage tests passed; see TESTING.md. Two-player PvP attribution and deployment compatibility remain unverified. Do not treat this candidate as a production-certified release.
+- My isolated Fabric 26.2 server started up with CombatConfig loaded.
+- Console status, version, default duration and the disabled reporting and update checks all did what they should.
+- Single-client tests passed for live flight, cooldown, bypass, reconnecting, timers surviving a restart, and damage that shouldn't tag a player. The details are in TESTING.md.
+- Two-player PvP detection and running it on a real server haven't been verified yet, so don't treat this build as production-ready.

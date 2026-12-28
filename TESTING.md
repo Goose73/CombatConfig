@@ -1,11 +1,11 @@
-# Integration verification — 22 December 2026
+# Testing (22 December 2026)
 
-Candidate: 1.0.0+mc26.2-dev
+Build: 1.0.0+mc26.2-dev
 SHA-256: 80d7e5ddb2e326be9276988eb9f1a424f7c00b8122d84a9e23f23bb608148045
 
-Environment: isolated Minecraft 26.2 dedicated Fabric 0.20.1 server, Java 25, Fabric API 0.156.0+26.2, CombatPersistence 1.10.0+26.2. The server loaded 168 mod components before client testing; the Velocity-only FabricProxy-Lite adapter was quarantined for direct localhost testing (167 components). Online-mode authentication remained enabled. A genuine signed-in Fabric 26.2 client, with Architectury and Fabric API but without CombatConfig installed client-side, joined successfully.
+I ran these tests on my own isolated Minecraft 26.2 Fabric 0.20.1 server with Java 25, Fabric API 0.156.0+26.2 and CombatPersistence 1.10.0+26.2. Before the client tests it was loading 168 mod components. FabricProxy-Lite only works with Velocity, so I took it out for direct localhost testing (167 components). Online-mode login stayed on. I joined with a normal signed-in Fabric 26.2 client that had Architectury and Fabric API but not CombatConfig.
 
-| Test | Observed result |
+| Test | Result |
 | --- | --- |
 | Clean offline build and logicTest | PASS — five logic-test groups |
 | Server startup and console commands | PASS — config validation, restored defaults, reporting disabled |
@@ -29,4 +29,4 @@ Environment: isolated Minecraft 26.2 dedicated Fabric 0.20.1 server, Java 25, Fa
 | Firework boost restriction in live client | PASS — tagged glide consumed a rocket with restriction off (5 to 4); with restriction on, the same flight attempt retained 4 rockets and incremented blocked attempts |
 | Email delivery and production deployment | NOT RUN — mock transport only; no email sent by CombatConfig |
 
-Manual tag tests exercise live restrictions, not positive PvP damage attribution. A second check run with --rerun-tasks passed all five logic-test groups; live flight cancellation and new flight denial were also repeated successfully. No normal Minecraft profile, world or inventory was used. During master-switch test cleanup, removing temporary resistance prematurely caused a test-player fall death; the player was respawned, health verified at 20, and the test-only elytra and four rockets replaced. Default settings were checked and restored (enabled=true, duration 60, cooldown 0, pauseOffline=false, cancelExisting=true, preventNew=true, restrictFireworks=false, reporting=false). The test client was disconnected safely. The candidate is not certified for deployment to Imperial SMP.
+The manual tag tests show the live restrictions work; they don't prove PvP damage itself gets detected. I ran the checks a second time with `--rerun-tasks` and all five logic-test groups passed again, and cancelling flight and blocking new flight worked the second time too. No normal Minecraft profile, world or inventory was used. While cleaning up after the master-switch test I took the temporary resistance off too early and the test player died from a fall, so I respawned them, checked they were back to 20 health and gave back the test elytra and four rockets. I checked the settings were back to default and restored them (enabled=true, duration 60, cooldown 0, pauseOffline=false, cancelExisting=true, preventNew=true, restrictFireworks=false, reporting=false). The test client disconnected cleanly. I haven't certified this build for Imperial SMP.
